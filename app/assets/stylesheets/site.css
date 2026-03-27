@@ -95,8 +95,14 @@ article {
   padding: 0.5rem 1rem;
   border: 0.05rem solid lightgray;
   border-radius: var(--border-radius-pill);
-  
-  &:active {
+  touch-action: manipulation; 
+
+  &.is-pressing {
+    transform: scale(0.97);
+    transition: transform 0.2s;
+  }
+
+  &.is-revealed {
     transform: scale(0.98);
   }
 

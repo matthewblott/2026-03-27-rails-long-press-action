@@ -5,28 +5,33 @@ export default class extends Controller {
 
   connect() {
     this.timer = null
-    this.longPressDuration = 500 // ms
+    this.longPressDuration = 500
 
     this.startX = null
     this.startY = null
+
     this.longPressTriggered = false
+    this.isRevealed = false // 👈 NEW
   }
 
   pointerDown(event) {
-    // Record starting position (for movement cancel)
     this.startX = event.clientX
     this.startY = event.clientY
     this.longPressTriggered = false
 
+    this.element.classList.add("is-pressing") // 👈 NEW
+
     this.timer = setTimeout(() => {
-      this.showDelete()
+      this.toggleDelete()
       this.longPressTriggered = true
       this.timer = null
+      this.element.classList.remove("is-pressing")
     }, this.longPressDuration)
   }
 
   pointerUp() {
-    // If timer still exists → it was a short press
+    this.element.classList.remove("is-pressing") // 👈 NEW
+
     if (this.timer) {
       clearTimeout(this.timer)
       this.navigate()
@@ -39,10 +44,8 @@ export default class extends Controller {
     const dx = Math.abs(event.clientX - this.startX)
     const dy = Math.abs(event.clientY - this.startY)
 
-    // Cancel long press if user moves finger/mouse too much
     if (dx > 10 || dy > 10) {
-      clearTimeout(this.timer)
-      this.timer = null
+      this.cancel()
     }
   }
 
@@ -51,19 +54,25 @@ export default class extends Controller {
   }
 
   cancel() {
+    this.element.classList.remove("is-pressing") // 👈 NEW
+
     if (this.timer) {
       clearTimeout(this.timer)
       this.timer = null
     }
   }
 
-  showDelete() {
+  toggleDelete() {
     const btn = this.element.querySelector(".delete-btn")
-    if (btn) btn.classList.remove("hidden")
+    if (!btn) return
+
+    this.isRevealed = !this.isRevealed
+
+    btn.classList.toggle("hidden", !this.isRevealed)
+    this.element.classList.toggle("is-revealed", this.isRevealed) // 👈 useful hook
   }
 
   navigate() {
-    // Prevent navigation if long press already triggered
     if (this.longPressTriggered) return
 
     if (this.hasHrefValue) {
@@ -72,7 +81,6 @@ export default class extends Controller {
   }
 
   stop(event) {
-    // Prevent delete button click from bubbling to panel
     event.stopPropagation()
   }
 }

@@ -1,5 +1,5 @@
 class TodosController < ApplicationController
-  before_action :set_todo, only: %i[ show edit update destroy ]
+  before_action :set_todo, only: %i[ edit update destroy ]
 
   def index
     @todos = Todo.all
@@ -33,11 +33,13 @@ class TodosController < ApplicationController
   end
 
   private
-    def set_todo
-      @todo = Todo.find(params.expect(:id))
-    end
 
-    def todo_params
-      params.expect(todo: [ :title, :description, :completed ])
-    end
+  def set_todo
+    @todo = Todo.find(params.expect(:id))
+  end
+
+  def todo_params
+    params.expect(todo: [ :title, :description, :completed ])
+  end
+
 end

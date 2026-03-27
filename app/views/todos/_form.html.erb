@@ -1,0 +1,27 @@
+<% if todo.errors.any? %>
+  <div style="color: red">
+    <h2><%= pluralize(todo.errors.count, "error") %> prohibited this todo from being saved:</h2>
+    <ul>
+      <% todo.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div>
+  <input 
+    name="todo[title]" value="<%= todo.title %>" form="todo-form"
+    placeholder="Title">
+</div>
+
+<div>
+  <textarea name="todo[description]"
+   form="todo-form" placeholder="Description"><%= todo.description %></textarea>
+</div>
+
+<div>
+  <input type="checkbox" name="todo[completed]" form="todo-form">
+</div>
+
+
