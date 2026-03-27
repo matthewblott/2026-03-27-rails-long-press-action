@@ -15,6 +15,10 @@
   --border-color: rgba(0, 0, 0, 0.1);
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -53,6 +57,7 @@ a {
 
 fieldset {
   display: flex;
+  gap: 0.5rem;
   flex-direction: column;
 }
 
@@ -95,6 +100,9 @@ article {
   padding: 0.5rem 1rem;
   border: 0.05rem solid lightgray;
   border-radius: var(--border-radius-pill);
+  
+  margin-bottom: 1rem;
+
   touch-action: manipulation; 
 
   &.is-pressing {

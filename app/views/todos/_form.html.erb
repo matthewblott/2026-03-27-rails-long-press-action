@@ -9,19 +9,25 @@
   </div>
 <% end %>
 
-<div>
-  <input 
-    name="todo[title]" value="<%= todo.title %>" form="todo-form"
-    placeholder="Title">
-</div>
+<fieldset>
 
-<div>
-  <textarea name="todo[description]"
-   form="todo-form" placeholder="Description"><%= todo.description %></textarea>
-</div>
+  <div>
+    <input 
+      name="todo[title]" value="<%= todo.title %>" form="todo-form"
+      placeholder="Title">
+  </div>
 
-<div>
-  <input type="checkbox" name="todo[completed]" form="todo-form">
-</div>
+  <div>
+    <textarea name="todo[description]"
+     form="todo-form" placeholder="Description"><%= todo.description %></textarea>
+  </div>
 
+  <div style="display: flex;">
+    <label style="display: flex;">
+      Completed
+      <input type="checkbox" name="todo[completed]" form="todo-form">
+    </label>
+  </div>
+
+</fieldset>
 
