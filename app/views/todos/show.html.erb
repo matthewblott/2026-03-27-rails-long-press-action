@@ -1,10 +1,26 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "Show todo" %>
 
-<%= render @todo %>
+<% content_for :header_content do %>
+  <form action="<%= todo_path(@todo) %>" method="post" id="todo-form">
+    <input type="hidden" name="_method" value="delete">
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+  </form>
+  <div role="group">
+    <%= link_to "Edit", edit_todo_path(@todo), role: "button" %>
+    <%= link_to "Back", todos_path, role: "button" %>
+    <button form="todo-form">Delete</button>
+  </div>
+<% end %>
 
-<div>
-  <%= link_to "Edit this todo", edit_todo_path(@todo) %> |
-  <%= link_to "Back to todos", todos_path %>
+<article>
+  <div>
+    <%= @todo.title %>
+  </div>
+  <div>
+    <%= @todo.description %>
+  </div>
+  <div>
+    <%= @todo.completed ? "Completed ✅" : "Not completed ❌" %>
+  </div>
+</article>
 
-  <%= button_to "Destroy this todo", @todo, method: :delete %>
-</div>

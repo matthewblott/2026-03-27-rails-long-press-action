@@ -1,16 +1,46 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Todos" %>
 
-<h1>Todos</h1>
+<% content_for :header_content do %>
+  <div role="group">
+    <%= link_to "New", new_todo_path, role: "button" %>
+  </div>
+<% end %>
 
-<div id="todos">
-  <% @todos.each do |todo| %>
-    <%= render todo %>
-    <p>
-      <%= link_to "Show this todo", todo %>
-    </p>
-  <% end %>
-</div>
+<% @todos.each do |todo| %>
 
-<%= link_to "New todo", new_todo_path %>
+  <article
+    data-controller="long-press"
+    data-long-press-href-value="<%= edit_todo_path(todo) %>"
+    data-action="
+      pointerdown->long-press#pointerDown
+      pointerup->long-press#pointerUp
+      pointermove->long-press#pointerMove
+      pointerleave->long-press#pointerLeave
+      pointercancel->long-press#pointerLeave
+    "
+  >
+    <div>
+      <%= todo.title %>
+    </div>
+    <div>
+      <%= todo.description %>
+    </div>
+    <div>
+      <%= todo.completed ? "Completed ✅" : "Not completed ❌" %>
+    </div>
+
+    <form action="<%= todo_path(todo) %>" method="post" id="todo-form">
+      <input type="hidden" name="_method" value="delete">
+      <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+    </form>
+
+    <button 
+      class="delete-btn hidden" 
+      form="todo-form"
+    >
+      Delete
+    </button>
+
+  </article>
+
+<% end %>

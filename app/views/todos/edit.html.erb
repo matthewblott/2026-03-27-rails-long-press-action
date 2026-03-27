@@ -1,12 +1,39 @@
 <% content_for :title, "Editing todo" %>
 
-<h1>Editing todo</h1>
+<% content_for :header_content do %>
+  <form action="<%= todo_path(@todo) %>" method="post" id="todo-form">
+    <input type="hidden" name="_method" value="patch">
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+  </form>
+  <div role="group">
+    <%= link_to "Show", @todo, role: "button" %>
+    <%= link_to "Back", todos_path, role: "button" %>
+    <button form="todo-form">Save</button>
+  </div>
+<% end %>
 
-<%= render "form", todo: @todo %>
-
-<br>
+<% if @todo.errors.any? %>
+  <div style="color: red">
+    <h2><%= pluralize(@todo.errors.count, "error") %> prohibited this @todo from being saved:</h2>
+    <ul>
+      <% @todo.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
 
 <div>
-  <%= link_to "Show this todo", @todo %> |
-  <%= link_to "Back to todos", todos_path %>
+  <input 
+    name="todo[title]" value="<%= @todo.title %>" form="todo-form"
+    placeholder="Title">
+</div>
+
+<div>
+  <textarea name="todo[description]"
+   form="todo-form" placeholder="Description"><%= @todo.description %></textarea>
+</div>
+
+<div>
+  <input type="checkbox" name="todo[completed]" form="todo-form">
 </div>

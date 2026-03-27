@@ -1,0 +1,154 @@
+:root {
+  --font-family: 'Tahoma', sans-serif;
+  --font-size: 1.2rem;
+  --text-color: black;
+  --text-color-light: white;
+  --color-success: green;
+  --color-error: red;
+  --primary-color: blue;
+  --border-radius: 0.5rem;
+  --spacing-vertical: 1rem;
+  --spacing-horizontal: 1rem;
+  --border-radius-pill: 1.5rem;
+  --shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  --border-width: 0.1rem;
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center; 
+  max-width: 31.25rem;
+  margin: 0 auto;
+
+  header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+}
+
+* {
+  font-family: var(--font-family);
+  font-size: var(--font-size); 
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+}
+
+form {
+  display: contents;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+input:not([type="radio"]) {
+  padding: 0.5rem 1rem;
+  border: 0.05rem solid darkgray;
+  width: 100%;
+  border-radius: var(--border-radius-pill);
+  cursor: pointer;
+}
+
+textarea {
+  padding: 0.5rem 1rem;
+  border: 0.05rem solid darkgray;
+  width: 100%;
+  border-radius: var(--border-radius-pill);
+  cursor: pointer;
+}
+
+[role="group"] {
+  display: flex;
+  width: 100%;
+  > * {
+    flex: 1;
+  }
+}
+
+/* card */
+article {
+  padding: 0.5rem 1rem;
+  border: 0.05rem solid lightgray;
+  border-radius: var(--border-radius-pill);
+  
+  &:active {
+    transform: scale(0.98);
+  }
+
+}
+
+/* buttons */
+
+button,
+a[role="button"] {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--border-radius-pill);
+  background: blue;
+  color: white;
+  cursor: pointer;
+  text-align: center;
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary-color), black 10%);
+  }
+  
+  &:disabled {
+    cursor: not-allowed;
+    background: color-mix(in srgb, var(--primary-color), white 70%);
+  }
+
+}
+
+[role="group"] {
+  display: inline-flex;
+
+  & > :is(button, a[role="button"]) {
+    border-radius: 0;
+    border-left: 0.05rem solid lightblue;
+
+    &:first-child {
+      border-top-left-radius: var(--border-radius-pill);
+      border-bottom-left-radius: var(--border-radius-pill);
+    }
+
+    &:last-child {
+      border-top-right-radius: var(--border-radius-pill);
+      border-bottom-right-radius: var(--border-radius-pill);
+    }
+
+    &:first-child:last-child {
+      border-radius: var(--border-radius-pill);
+      border-left: none;
+    }
+  }
+}
+
+.hidden {
+  display: none;
+}
